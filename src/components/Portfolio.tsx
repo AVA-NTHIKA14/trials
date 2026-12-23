@@ -412,6 +412,7 @@ export default function Portfolio() {
 
   return (
     <div ref={rootRef} className={`site${reduced ? " is-reduced" : ""}${!webgl ? " is-fallback" : ""}`} data-intro={reduced ? "done" : introState}>
+      <a className="skip-link" href="#index">Skip to project index</a>
       <header ref={navRef} className="nav">
         <a href="#top" className="nav-home" aria-label={`${BRAND} — back to top`}>
           <span className="activities" aria-hidden="true"><LayoutGrid size={13} strokeWidth={2} /></span>
@@ -423,7 +424,7 @@ export default function Portfolio() {
         <nav className="nav-right" aria-label="Primary">
           <span className="nav-links">
             <a href="#work" className="nav-link label nav-item" data-nav-item data-intro-nav>Work</a>
-            <a href="#index" className="nav-link label nav-item" data-nav-item data-intro-nav>Index (16)</a>
+            <a href="#index" className="nav-link label nav-item" data-nav-item data-intro-nav>Index (18)</a>
             <a href="#practice" className="nav-link label nav-item" data-nav-item data-intro-nav>Practice</a>
             <a href="#contact" className="nav-link label nav-item" data-nav-item data-intro-nav>Contact</a>
           </span>
@@ -472,7 +473,7 @@ export default function Portfolio() {
                 <p className="label aside-ml">{ASIDE.hero}</p>
               </div>
               <div className="hero-counts intro-hide" data-hero-fade>
-                <span className="label">(16) projects</span>
+                <span className="label">(18) projects</span>
                 <span className="label">(48) plates</span>
                 <span className="label">ECE · 2027</span>
               </div>

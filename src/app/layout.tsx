@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://avanthika-k-s.vercel.app"),
   title: "Avanthika K S — Product design, frontend & embedded, Kozhikode",
   description:
-    "Product design, frontend and embedded prototypes by Avanthika K S, a final-year B.Tech ECE student at GEC Palakkad from Kozhikode, Kerala. Sixteen projects, forty-eight plates on a paper globe.",
+    "Product design, frontend and embedded prototypes by Avanthika K S, a final-year B.Tech ECE student at GEC Palakkad from Kozhikode, Kerala. Eighteen projects and forty-eight plates on a paper globe.",
   openGraph: {
     title: "Avanthika K S — Product design, frontend & embedded, Kozhikode",
     description:
