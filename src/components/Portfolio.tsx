@@ -31,8 +31,8 @@ function localClock() {
 }
 
 // Adwaita light -> dark, interpolated on --bg / --fg / --muted only.
-const DAY = { bg: [246, 245, 244], fg: [30, 30, 30], muted: [110, 109, 106] };
-const NIGHT = { bg: [30, 30, 30], fg: [246, 245, 244], muted: [154, 153, 150] };
+const DAY = { bg: [246, 245, 244], fg: [30, 30, 30], muted: [93, 92, 89], accent: [60, 110, 180] };
+const NIGHT = { bg: [30, 30, 30], fg: [246, 245, 244], muted: [176, 176, 171], accent: [129, 176, 232] };
 
 export default function Portfolio() {
   const [webgl, setWebgl] = useState(false);
@@ -150,7 +150,8 @@ export default function Portfolio() {
       const root = document.documentElement;
       root.style.setProperty("--bg", "#F6F5F4");
       root.style.setProperty("--fg", "#1E1E1E");
-      root.style.setProperty("--muted", "#6E6D6A");
+      root.style.setProperty("--muted", "#5D5C59");
+      root.style.setProperty("--accent", "#3C6EB4");
       measure();
       return;
     }
@@ -163,6 +164,7 @@ export default function Portfolio() {
       root.style.setProperty("--bg", `rgb(${l(DAY.bg[0], NIGHT.bg[0])},${l(DAY.bg[1], NIGHT.bg[1])},${l(DAY.bg[2], NIGHT.bg[2])})`);
       root.style.setProperty("--fg", `rgb(${l(DAY.fg[0], NIGHT.fg[0])},${l(DAY.fg[1], NIGHT.fg[1])},${l(DAY.fg[2], NIGHT.fg[2])})`);
       root.style.setProperty("--muted", `rgb(${l(DAY.muted[0], NIGHT.muted[0])},${l(DAY.muted[1], NIGHT.muted[1])},${l(DAY.muted[2], NIGHT.muted[2])})`);
+      root.style.setProperty("--accent", `rgb(${l(DAY.accent[0], NIGHT.accent[0])},${l(DAY.accent[1], NIGHT.accent[1])},${l(DAY.accent[2], NIGHT.accent[2])})`);
     };
     const tick = (time: number) => {
       lenis.raf(time * 1000);
