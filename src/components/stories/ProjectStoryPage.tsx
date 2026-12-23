@@ -13,15 +13,6 @@ import LSGTrackStory from "./LSGTrackStory";
 import KoodeAIStory from "./KoodeAIStory";
 import FairSpellStory from "./FairSpellStory";
 
-function storySections(project: Project) {
-  if (project.story) return project.story.sections;
-  return [
-    { title: "The question", body: project.problem },
-    { title: "Working through it", body: project.process },
-    { title: "Where it stands", body: project.outcome },
-  ];
-}
-
 export default function ProjectStoryPage({ project }: { project: Project }) {
   if (project.slug === "care-ring") return <CareRingStory project={project} />;
   if (project.slug === "adaptive-wiper") return <AdaptiveWiperStory project={project} />;
@@ -32,7 +23,7 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
 
   const previous = PROJECTS[(project.number + PROJECTS.length - 2) % PROJECTS.length];
   const next = PROJECTS[project.number % PROJECTS.length];
-  const sections = storySections(project);
+  const sections = project.story?.sections ?? [];
 
   return (
     <main className="editorial-story">
@@ -71,15 +62,17 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
       </header>
 
       <div className="story-body">
-        <section className="story-opening">
-          <span className="label story-side-note">A project story<br />{project.year}</span>
-          <div>
-            <p className="story-opening-text">{project.story?.intro ?? project.problem}</p>
-            <p className="story-credit">A note from {BRAND} — {project.role}.</p>
-          </div>
-        </section>
+        {project.story?.intro ? (
+          <section className="story-opening">
+            <span className="label story-side-note">A project story<br />{project.year}</span>
+            <div>
+              <p className="story-opening-text">{project.story.intro}</p>
+              <p className="story-credit">A note from {BRAND} — {project.role}.</p>
+            </div>
+          </section>
+        ) : null}
 
-        <div className="story-narrative">
+        {sections.length > 0 ? <div className="story-narrative">
           {sections.map((section, index) => (
             <section className="story-chapter" key={section.title}>
               <span className="label story-chapter-number">{pad2(index + 1)}</span>
@@ -102,7 +95,7 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
               ) : null}
             </section>
           ))}
-        </div>
+        </div> : null}
       </div>
 
       {project.gallery?.length ? (

@@ -708,6 +708,7 @@ export default function Portfolio() {
             <div className="footer-bottom">
               <div className="footer-name-mask"><span ref={footerNameFitRef} className="fit-line">{BRAND}</span></div>
               <div className="footer-links label">
+                <a className="footer-link" href="/Avanthika-KS-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
                 <a className="footer-link" href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 <a className="footer-link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                 <a className="footer-link" href={LINKS.mulearn} target="_blank" rel="noopener noreferrer">MuLearn ↗</a>

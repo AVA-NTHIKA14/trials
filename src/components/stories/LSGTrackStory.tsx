@@ -175,7 +175,7 @@ export default function LSGTrackStory({ project }: { project: Project }) {
         <div className="lsg-module-list">
           {modules.map((module) => <article className="lsg-module" key={module.number}><span className="label">{module.number}</span><h3>{module.title}</h3><p>{module.text}</p></article>)}
         </div>
-        <p className="lsg-small-note">One supplied visual shows the map experience. Separate dashboard, registry, import and report screenshots were not available in the current workspace, so those modules are described rather than represented by fabricated screens.</p>
+        <p className="lsg-small-note">The map is the featured visual; dashboard, registry, import and report workflows are described here rather than shown as separate screens.</p>
       </section>
 
       <section className="lsg-architecture-section">
@@ -226,7 +226,7 @@ export default function LSGTrackStory({ project }: { project: Project }) {
         <h2>What we<br /><em>worked on.</em></h2>
         <div>
           <p>LSG Track is a Group 9 project by me and Sredha Manoj at Government Engineering College Palakkad. The portfolio project record describes our work as product design and full-stack development, including mapping the licensing workflow and building the application around it.</p>
-          <p>The available materials do not define a reliable task-by-task split between us, so I’m presenting this as collaborative work rather than assigning features to one person.</p>
+          <p>We worked collaboratively across product design and full-stack development. I’m describing the work as a team effort rather than assigning individual features without a clear split.</p>
         </div>
       </section>
 
@@ -271,7 +271,7 @@ export default function LSGTrackStory({ project }: { project: Project }) {
           <div className="lsg-section-head">
             <p className="label lsg-kicker">Inside LSG Track</p>
             <h2 id="lsg-gallery-title">A closer look at<br /><em>the map and interface.</em></h2>
-            <p>The authentic visual material available in this workspace.</p>
+            <p>Map view and responsive interface.</p>
           </div>
           <ImageGallery images={gallery} title={project.title} />
         </section>

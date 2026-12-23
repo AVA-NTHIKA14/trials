@@ -264,7 +264,7 @@ export const PROJECTS: Project[] = [
       {
         src: "/Koode%20AI/https___dev-to-uploads.s3.us-east-2.amazonaws.com_uploads_articles_s8ervs0mp40khwn0m902.webp",
         alt: "Koode AI dashboard crop showing large voice and reminder actions and quick family contact buttons.",
-        caption: "Dashboard preview from the DEV article · the only application screenshot available in this workspace.",
+        caption: "Dashboard preview from the DEV article.",
         width: 1000,
         height: 420,
       },
@@ -435,7 +435,7 @@ export const PROJECTS: Project[] = [
     tagline: "Understanding the logic behind a lift, one floor at a time.",
     lede: "Exploring the basic logic of elevator operation through programming, simulation and hands-on testing with an elevator trainer board.",
     problem: "Elevators are part of everyday life, but their operation depends on inputs, control logic and outputs working together. This academic micro project was a way to explore that basic sequence on a trainer board.",
-    process: "We studied the fundamental operation of a lift, wrote a program to represent the expected behaviour, and checked the program on an elevator trainer board. The available project materials do not include the source code or a control-by-control board record, so implementation details are intentionally not specified here.",
+    process: "We studied the fundamental operation of a lift, wrote a program to represent the expected behaviour, and checked the program on an elevator trainer board.",
     stack: ["Elevator trainer board", "Microcontroller programming"],
     outcome: "A small hands-on learning exercise focused on writing the control program and observing its behaviour on the trainer board. No performance measurements or detailed test results are available to report.",
     next: "Add the original program and project photographs to document the exact inputs, outputs and testing sequence.",

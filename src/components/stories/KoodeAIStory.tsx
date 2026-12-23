@@ -194,7 +194,7 @@ export default function KoodeAIStory({ project }: { project: Project }) {
         <div className="koode-section-head">
           <p className="label koode-kicker">09 / Testing &amp; validation</p>
           <h2>Checking more<br /><em>than whether it runs.</em></h2>
-          <p>The repository README reports these checks; the source archive was not available locally for me to rerun its suites.</p>
+          <p>The project README documents the checks below.</p>
         </div>
         <div className="koode-test-list">
           <div><strong>Frontend</strong><span>24 tests · 7 Vitest suites</span><p>Assistant confirmation and errors, dashboard and reminder interactions, contacts, explainer, speech API behavior, and language/settings.</p></div>
@@ -231,7 +231,7 @@ export default function KoodeAIStory({ project }: { project: Project }) {
           <div className="koode-section-head">
             <p className="label koode-kicker">A product journal</p>
             <h2 id="koode-gallery-title">A closer look<br /><em>at Koode.</em></h2>
-            <p>The interfaces, interactions and details behind the idea. Only one authentic application screenshot was present in the supplied workspace, so this gallery stays with that real frame rather than inventing the other screens.</p>
+            <p>A closer look at the application interface and its interaction design.</p>
           </div>
           <ImageGallery images={gallery} title={project.title} />
         </section>

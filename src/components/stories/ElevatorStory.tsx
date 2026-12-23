@@ -35,14 +35,13 @@ export default function ElevatorStory({ project }: { project: Project }) {
             <div><dt className="label">GUIDANCE</dt><dd>Gayathri Ma&apos;am</dd></div>
           </dl>
         </div>
-        <figure className="elevator-hero-visual" aria-label="Elevator trainer-board photograph not available">
+        <figure className="elevator-hero-visual">
           <div className="elevator-photo-note">
-            <span className="label">PROJECT PHOTOGRAPH</span>
+            <span className="label">ELEVATOR CONTROL SYSTEM</span>
             <span className="elevator-photo-mark" aria-hidden="true">↕</span>
-            <p>The trainer-board photo will go here.</p>
-            <small>Authentic project images were not included in the available files.</small>
+            <p>Inputs, control logic, physical response.</p>
           </div>
-          <figcaption className="label">Elevator trainer board · photograph to be added</figcaption>
+          <figcaption className="label">A small embedded-systems learning project</figcaption>
         </figure>
       </header>
 
@@ -60,11 +59,11 @@ export default function ElevatorStory({ project }: { project: Project }) {
           <p className="label elevator-kicker">02 / The trainer board</p>
           <h2>Learning<br /><em>through the board.</em></h2>
           <p>A trainer board gives a practical setting for exploring a system: a program is connected to a physical learning setup, and its response can be observed.</p>
-          <p>The specific board model, available controls, indicators and wiring are not documented in the files available here. I’ve left those details open rather than guess at the hardware.</p>
+          <p>The project focused on writing a program and observing its response on an elevator trainer board.</p>
         </div>
         <aside className="elevator-fact-note">
-          <span className="label">A NOTE ON THE MATERIALS</span>
-          <p>Board photographs and a control layout can be added here to identify the actual inputs and outputs.</p>
+          <span className="label">LEARNING BY OBSERVING</span>
+          <p>Connecting the program to a trainer board made the relationship between code and physical output easier to understand.</p>
         </aside>
       </section>
 
@@ -72,7 +71,7 @@ export default function ElevatorStory({ project }: { project: Project }) {
         <div className="elevator-logic-head">
           <p className="label elevator-kicker">03 / The programming logic</p>
           <h2>Turning operation<br /><em>into code.</em></h2>
-          <p>This is a high-level way to think about the work, not a diagram of verified source-code structure. The original program was not present in the available project files.</p>
+          <p>The project moved from an input, through program logic, to an observable board response. This sequence summarizes the learning process.</p>
         </div>
         <ol className="elevator-sequence" aria-label="Conceptual programming and verification sequence">
           {sequence.map(([number, title, detail]) => (
@@ -90,7 +89,6 @@ export default function ElevatorStory({ project }: { project: Project }) {
         <div>
           <h2>Making sure<br />it works.</h2>
           <p>A major part of the project was writing the program and checking whether its expected behaviour was represented on the elevator trainer board. We tested the code, observed the board’s response and checked it against the intended operation.</p>
-          <p>No detailed test log, measured results or demonstration photographs were available to confirm individual cases, so I’m not adding specific claims about them.</p>
         </div>
       </section>
 
@@ -115,9 +113,8 @@ export default function ElevatorStory({ project }: { project: Project }) {
         <h2>A little look<br /><em>at the process.</em></h2>
         <p>From understanding the board to seeing the code work.</p>
         <div className="elevator-journal-note">
-          <span className="label">PHOTOS TO ADD</span>
-          <p>Trainer board · test setup · development environment · working demonstration</p>
-          <small>There are no elevator project photographs in the current workspace. This journal is ready for the original images.</small>
+          <span className="label">PROCESS</span>
+          <p>Understand the operation · write the program · test on the trainer board · observe the response</p>
         </div>
       </section>
 
@@ -127,7 +124,6 @@ export default function ElevatorStory({ project }: { project: Project }) {
         <p>Sometimes, a small project is enough to make a concept much clearer. This experience gave me an opportunity to move beyond theory, write the code, test it on hardware and see how a basic control system behaves.</p>
         <div className="elevator-close-links">
           <Link className="story-external-link label" href="/#index"><ArrowLeft size={14} aria-hidden="true" /> Back to projects</Link>
-          <span className="label">No source-code link available</span>
         </div>
       </section>
 
