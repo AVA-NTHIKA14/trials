@@ -5,7 +5,7 @@ import { ACCENT, PLATE_NAMES, PROJECTS, pad2 } from "@/lib/data";
 import { drawPlate, waitForPlateFonts } from "@/lib/platePainter";
 
 type Props = {
-  project: number; // 1..16
+  project: number; // 1..PROJECTS.length
   plate: number; // 0..2
   className?: string;
   width?: number; // intrinsic paint width (px); defaults to measured CSS width

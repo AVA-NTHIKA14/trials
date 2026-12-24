@@ -24,6 +24,11 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
   const previous = PROJECTS[(project.number + PROJECTS.length - 2) % PROJECTS.length];
   const next = PROJECTS[project.number % PROJECTS.length];
   const sections = project.story?.sections ?? [];
+  const title = project.title?.trim() || "Untitled project";
+  const heroMeta = [project.client, project.year].filter((value) => value?.trim()).join(" / ");
+  const kicker = [project.kind, project.discipline, pad2(project.number)].filter(Boolean).join(" · ");
+  const contribution = [project.role?.trim(), project.process?.trim()].filter(Boolean).join(". ");
+  const stack = project.stack?.filter((tool) => tool.trim()) ?? [];
 
   return (
     <main className="editorial-story">
@@ -52,12 +57,12 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
             <PlateCanvas project={project.number} plate={0} className="story-cover-plate" />
           )}
           <div className="story-hero-shade" aria-hidden="true" />
-          <div className="story-hero-caption label">{project.client} <span>/</span> {project.year}</div>
+          {heroMeta ? <div className="story-hero-caption label">{heroMeta}</div> : null}
         </div>
         <div className="story-title-wrap">
-          <p className="label story-kicker">{project.kind} · {project.discipline} · {pad2(project.number)}</p>
-          <h1 className="story-title">{project.title}</h1>
-          <p className="story-deck">{project.lede}</p>
+          {kicker ? <p className="label story-kicker">{kicker}</p> : null}
+          <h1 className="story-title">{title}</h1>
+          {project.lede?.trim() ? <p className="story-deck">{project.lede}</p> : null}
         </div>
       </header>
 
@@ -67,7 +72,7 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
             <span className="label story-side-note">A project story<br />{project.year}</span>
             <div>
               <p className="story-opening-text">{project.story.intro}</p>
-              <p className="story-credit">A note from {BRAND} — {project.role}.</p>
+              <p className="story-credit">{project.role?.trim() ? `A note from ${BRAND} — ${project.role}.` : `A note from ${BRAND}.`}</p>
             </div>
           </section>
         ) : null}
@@ -116,16 +121,24 @@ export default function ProjectStoryPage({ project }: { project: Project }) {
         </div>
         <div className="story-tech-grid">
           <div className="story-tech-copy">
-            <p className="label story-tech-label">The problem</p>
-            <p>{project.problem}</p>
-            <p className="label story-tech-label">My contribution</p>
-            <p>{project.role}. {project.process}</p>
-            <p className="label story-tech-label">Outcome</p>
-            <p>{project.outcome}</p>
+            {project.problem?.trim() ? <>
+              <p className="label story-tech-label">The problem</p>
+              <p>{project.problem}</p>
+            </> : null}
+            {contribution ? <>
+              <p className="label story-tech-label">My contribution</p>
+              <p>{contribution}</p>
+            </> : null}
+            {project.outcome?.trim() ? <>
+              <p className="label story-tech-label">Outcome</p>
+              <p>{project.outcome}</p>
+            </> : null}
           </div>
           <aside className="story-tech-aside">
-            <p className="label story-tech-label">Tools &amp; materials</p>
-            <ul>{project.stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            {stack.length ? <>
+              <p className="label story-tech-label">Tools &amp; materials</p>
+              <ul>{stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            </> : null}
             {project.next ? (
               <>
                 <p className="label story-tech-label">If I revisit it</p>

@@ -1,4 +1,4 @@
-import { ACCENT, PAPER, PLATE_INK, PLATE_NAMES, PROJECTS, pad2, type Project } from "./data";
+import { ACCENT, PAPER, PLATE_INK, PLATE_NAMES, SELECTED_PLATE_COUNT, SELECTED_PROJECTS, pad2, type Project } from "./data";
 import { fontFamilies } from "./fonts";
 
 export type FontSet = { serif: string; sans: string; mono: string };
@@ -629,7 +629,7 @@ export async function waitForPlateFonts(fonts: FontSet = DEFAULT_FONTS) {
   }
 }
 
-/** Paints an 8 x 6 atlas of 48 plates, eight plates at a time, yielding between batches. */
+/** Paints an 8 x 6 atlas holding only the selected projects' plates (18 of 48 slots), eight at a time. */
 export async function paintAtlas(
   canvas: HTMLCanvasElement,
   cell = 8,
@@ -641,35 +641,36 @@ export async function paintAtlas(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   await waitForPlateFonts(fonts);
-  for (let start = 0; start < 48; start += cell) {
-    for (let n = start; n < Math.min(48, start + cell); n++) {
-      const project = PROJECTS[Math.floor(n / 3)];
+  for (let start = 0; start < SELECTED_PLATE_COUNT; start += cell) {
+    for (let n = start; n < Math.min(SELECTED_PLATE_COUNT, start + cell); n++) {
+      const project = SELECTED_PROJECTS[Math.floor(n / 3)];
       const plate = n % 3;
       drawPlate(ctx, project, plate, (n % 8) * w, Math.floor(n / 8) * h, w, accent, fonts);
     }
-    onBatch?.(Math.min(48, start + cell));
-    if (start + cell < 48) await new Promise<void>((r) => requestAnimationFrame(() => r()));
+    onBatch?.(Math.min(SELECTED_PLATE_COUNT, start + cell));
+    if (start + cell < SELECTED_PLATE_COUNT) await new Promise<void>((r) => requestAnimationFrame(() => r()));
   }
 }
 
-/** Paints the flat 11 x 5 contact sheet used when WebGL is unavailable. */
+/** Paints the flat 6 x 3 contact sheet of selected plates used when WebGL is unavailable. */
 export function paintContactSheet(canvas: HTMLCanvasElement, accent = ACCENT, fonts: FontSet = DEFAULT_FONTS) {
+  const cols = 6, rows = 3, w = 150, gap = 26, h = w * 1.25, vgap = 26, pad = 24;
+  canvas.width = pad * 2 + cols * w + (cols - 1) * gap;
+  canvas.height = pad * 2 + rows * h + (rows - 1) * vgap;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const w = 150, gap = 34, h = w * 1.25, vgap = 34;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  for (let j = 0; j < 5; j++) {
-    for (let i = 0; i < 11; i++) {
-      const id = ((i + 7 * j) % 48 + 48) % 48;
-      const x = 20 + i * (w + gap) + (j % 2 ? (w + gap) / 2 : 0);
-      const y = 20 + j * (h + vgap);
-      ctx.fillStyle = "rgba(30,30,30,0.18)";
-      ctx.fillRect(x + 4, y + 5, w, h);
-      drawPlate(ctx, PROJECTS[Math.floor(id / 3)], id % 3, x, y, w, accent, fonts);
-    }
-  }
+  const ids = Array.from({ length: SELECTED_PLATE_COUNT }, (_, n) => n);
+  ids.forEach((id, n) => {
+    const col = n % cols, row = Math.floor(n / cols);
+    const x = pad + col * (w + gap);
+    const y = pad + row * (h + vgap);
+    ctx.fillStyle = "rgba(30,30,30,0.18)";
+    ctx.fillRect(x + 4, y + 5, w, h);
+    drawPlate(ctx, SELECTED_PROJECTS[Math.floor(id / 3)], id % 3, x, y, w, accent, fonts);
+  });
 }
 
 export { PLATE_NAMES };

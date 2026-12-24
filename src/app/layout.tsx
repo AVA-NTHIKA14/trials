@@ -4,13 +4,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://avanthika-k-s.vercel.app"),
-  title: "Avanthika K S — Product design, frontend & embedded, Kozhikode",
+  title: "Avanthika K S — UI/UX designer, frontend & embedded builder, Kozhikode",
   description:
-    "Product design, frontend and embedded prototypes by Avanthika K S, a final-year B.Tech ECE student at GEC Palakkad from Kozhikode, Kerala. Eighteen projects and forty-eight plates on a paper globe.",
+    "UI/UX design, frontend engineering and embedded prototypes by Avanthika K S, a final-year B.Tech ECE undergraduate at GEC Palakkad in Kozhikode, Kerala. Six selected builds on a paper globe and eighteen projects in all.",
   openGraph: {
-    title: "Avanthika K S — Product design, frontend & embedded, Kozhikode",
+    title: "Avanthika K S — UI/UX designer, frontend & embedded builder",
     description:
-      "Product design, frontend and embedded prototypes by Avanthika K S, from Kozhikode, Kerala.",
+      "I design the interface, build the frontend and wire the hardware until the idea runs. ECE undergraduate and maker from Kozhikode, Kerala.",
     type: "website",
   },
 };

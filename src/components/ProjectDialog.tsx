@@ -8,7 +8,7 @@ import { PLATE_NAMES, PROJECTS, pad2, projectLabel } from "@/lib/data";
 import PlateCanvas from "./PlateCanvas";
 
 type Props = {
-  project: number; // 1..16
+  project: number; // 1..PROJECTS.length
   onClose: () => void;
   onChange: (project: number) => void;
   dialogRef: RefObject<HTMLDivElement | null>;
@@ -18,8 +18,27 @@ type Props = {
 
 export default function ProjectDialog({ project, onClose, onChange, dialogRef, firstPlateRef, contentRef }: Props) {
   const p = PROJECTS[project - 1];
-  const next = (project % 16) + 1;
-  const prev = ((project + 14) % 16) + 1;
+  const total = PROJECTS.length;
+  const next = (project % total) + 1;
+  const prev = ((project + total - 2) % total) + 1;
+  const facts = [
+    { label: "Context", value: p.client },
+    { label: "Scope", value: p.scope?.filter(Boolean).join(" · ") },
+    { label: "Role", value: p.role },
+  ].filter((fact) => fact.value?.trim());
+  const projectMeta = [p.discipline, p.kind, p.year].filter(Boolean).join(" · ");
+
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const siblings = Array.from(dialogRef.current?.parentElement?.children ?? [])
+      .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== dialogRef.current)
+      .map((element) => ({ element, wasInert: element.inert }));
+    siblings.forEach(({ element }) => { element.inert = true; });
+    return () => {
+      siblings.forEach(({ element, wasInert }) => { element.inert = wasInert; });
+      if (opener?.isConnected) opener.focus();
+    };
+  }, [dialogRef]);
 
   useEffect(() => {
     const el = dialogRef.current?.querySelector<HTMLButtonElement>("[data-back]");
@@ -27,14 +46,51 @@ export default function ProjectDialog({ project, onClose, onChange, dialogRef, f
   }, [dialogRef, project]);
 
   useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); onClose(); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); onChange(next); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); onChange(prev); }
+    const getControls = () => dialogRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])',
+    );
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      const target = event.target;
+      const editing = target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']");
+      if (!editing && event.key === "ArrowRight") {
+        event.preventDefault();
+        onChange(next);
+        return;
+      }
+      if (!editing && event.key === "ArrowLeft") {
+        event.preventDefault();
+        onChange(prev);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = getControls();
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [onClose, onChange, next, prev]);
+    const keepFocusInside = (event: FocusEvent) => {
+      if (dialogRef.current?.contains(event.target as Node)) return;
+      getControls()?.[0]?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("focusin", keepFocusInside, true);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("focusin", keepFocusInside, true);
+    };
+  }, [dialogRef, onClose, onChange, next, prev]);
 
   return (
     <div
@@ -69,17 +125,19 @@ export default function ProjectDialog({ project, onClose, onChange, dialogRef, f
             <PlateCanvas ref={firstPlateRef} project={project} plate={0} width={960} paintRatio={1} className="project-plate-canvas" />
           </div>
           <div className="project-first-text">
-            <p className="label muted" data-anim="text">{p.discipline} · {p.kind} · {p.year}</p>
-            <h2 id="project-title" className="project-title" data-anim="text">{p.title}</h2>
-            <p className="lede" data-anim="text">{p.lede}</p>
+            {projectMeta ? <p className="label muted" data-anim="text">{projectMeta}</p> : null}
+            <h2 id="project-title" className="project-title" data-anim="text">{p.title?.trim() || "Untitled project"}</h2>
+            {p.lede?.trim() ? <p className="lede" data-anim="text">{p.lede}</p> : null}
             <Link className="text-btn project-story-link" href={`/projects/${p.slug}`}>
               <span>Read the full story</span><ArrowRight size={13} strokeWidth={1.5} aria-hidden="true" />
             </Link>
-            <dl className="project-facts" data-anim="text">
-              <div><dt className="label muted">Context</dt><dd>{p.client}</dd></div>
-              <div><dt className="label muted">Scope</dt><dd>{p.scope.join(" · ")}</dd></div>
-              <div><dt className="label muted">Role</dt><dd>{p.role}</dd></div>
-            </dl>
+            {facts.length ? (
+              <dl className="project-facts" data-anim="text">
+                {facts.map((fact) => (
+                  <div key={fact.label}><dt className="label muted">{fact.label}</dt><dd>{fact.value}</dd></div>
+                ))}
+              </dl>
+            ) : null}
           </div>
         </div>
 
@@ -141,16 +199,24 @@ export default function ProjectDialog({ project, onClose, onChange, dialogRef, f
         <section className="project-study" aria-label="Case study">
           <p className="label chapter-label" data-anim="text">Case file — {projectLabel(project)}</p>
           <div className="study-grid grid-12" data-anim="text">
-            <div className="study-heading label muted">Problem</div>
-            <p className="study-body">{p.problem}</p>
-            <div className="study-heading label muted">Process &amp; contribution</div>
-            <p className="study-body">{p.process}</p>
+            {p.problem?.trim() ? <>
+              <div className="study-heading label muted">Problem</div>
+              <p className="study-body">{p.problem}</p>
+            </> : null}
+            {p.process?.trim() ? <>
+              <div className="study-heading label muted">Process &amp; contribution</div>
+              <p className="study-body">{p.process}</p>
+            </> : null}
             <div className="study-heading label muted">Tools &amp; stack</div>
-            <ul className="study-chips">
-              {p.stack.map((tool) => <li key={tool} className="pill label">{tool}</li>)}
-            </ul>
-            <div className="study-heading label muted">Outcome</div>
-            <p className="study-body">{p.outcome}</p>
+            {p.stack?.some((tool) => tool.trim()) ? (
+              <ul className="study-chips">
+                {p.stack.filter((tool) => tool.trim()).map((tool) => <li key={tool} className="pill label">{tool}</li>)}
+              </ul>
+            ) : <p className="study-body">Not listed.</p>}
+            {p.outcome?.trim() ? <>
+              <div className="study-heading label muted">Outcome</div>
+              <p className="study-body">{p.outcome}</p>
+            </> : null}
             {p.next ? (
               <>
                 <div className="study-heading label muted">Next considerations</div>

@@ -67,15 +67,15 @@ export function CategoryOverview() {
 
 export function ContextShowcase() {
   return (
-    <div className="fairspell-context-workspace" aria-label="Illustration of the context and audience choices implemented in FairSpell">
+    <div className="fairspell-context-workspace" role="group" aria-label="Illustration of the context and audience choices implemented in FairSpell">
       <div className="fairspell-context-top"><span className="label">ANALYSIS SETTINGS</span><span>General Context · External Public</span></div>
       <div className="fairspell-choice-group">
         <span className="label">CONTENT CONTEXT</span>
-        <div><span className="is-selected">General</span><span>Job Post</span><span>Academic</span></div>
+        <div><span className="is-selected">General <span className="label">Selected</span></span><span>Job Post</span><span>Academic</span></div>
       </div>
       <div className="fairspell-choice-group">
         <span className="label">TARGET AUDIENCE CALIBRATION</span>
-        <div><span>Internal Team</span><span className="is-selected">External Public</span><span>Global Audience</span></div>
+        <div><span>Internal Team</span><span className="is-selected">External Public <span className="label">Selected</span></span><span>Global Audience</span></div>
       </div>
       <p>These are the context and audience options found in <code>ContextSelector.tsx</code>. This editorial illustration is based on the component—not a separate app screenshot.</p>
     </div>

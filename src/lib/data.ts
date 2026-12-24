@@ -1,5 +1,5 @@
 export const BRAND = "Avanthika K S";
-export const ROLE = "Product design · frontend · embedded";
+export const ROLE = "UI/UX design · frontend · embedded";
 export const CITY = "Kozhikode";
 export const REGION = "Kerala, India";
 export const TIMEZONE = "Asia/Kolkata";
@@ -7,8 +7,10 @@ export const EMAIL = "avanthikaks1874@gmail.com";
 export const ACCENT = "#3C6EB4"; // Fedora blue
 export const PAPER = "#F6F5F4"; // Adwaita light
 export const PLATE_INK = "#1E1E1E"; // Adwaita dark
-export const LEDE = "I’m Avanthika — an ECE student from Kozhikode who likes turning everyday friction into things people can actually use.";
+export const EYEBROW = "ECE undergraduate · UI/UX designer · builder";
+export const LEDE = "I’m Avanthika — a final-year ECE undergraduate at GEC Palakkad, based in Kozhikode. I design the interface, build the frontend, and wire the hardware until the idea actually runs.";
 export const STATEMENT = "I follow a question from *the first sketch to the working thing*.";
+export const STATEMENT_NOTE = "That habit runs through everything here — research and flows, production-ready React, and embedded prototypes tested on a real bench.";
 export const QUOTE = "“Start with the person, stay curious about the problem, and *make the next step easier*.”";
 export const QUOTE_AUTHOR = "Avanthika K S";
 export const QUOTE_ROLE = "How I work · Kozhikode";
@@ -77,6 +79,10 @@ export type Project = {
   event?: string;
   location?: string;
   team?: string[];
+  /** Curated home-page fields for the six selected projects. */
+  makerNote?: string;
+  coverFit?: "cover" | "contain";
+  card?: { lane: string; context: string };
   coverImage?: { src: string; alt: string };
   gallery?: { src: string; alt: string; caption: string; width: number; height: number }[];
   story?: { intro: string; sections: { title: string; body: string }[] };
@@ -91,6 +97,9 @@ export const PROJECTS: Project[] = [
     team: ["Avanthika K S", "Sredha Manoj"],
     colours: { g: "#DDE8DF", k: "#18352A", p: "#F6F5F4", s: "#4F8266" }, plates: [0, 1, 2],
     tagline: "Making local governance more spatially aware.",
+    makerNote: "Co-designed and built the full-stack app with Sredha — Leaflet maps, ward views, field surveys and reports in React + TypeScript.",
+    coverFit: "contain",
+    card: { lane: "Civic tech · GIS & mapping", context: "2026 · Academic project" },
     lede: "A GIS-based enterprise monitoring platform that helps Kerala Grama Panchayats visualise licensed establishments, monitor compliance and plan inspections using spatial data.",
     problem: "Kerala’s local self-government institutions already maintain licensing information through K-SMART. But spreadsheets and individual records make the geographic distribution difficult to see. Which wards may need attention? Where are compliance gaps? We explored how a map could make those questions easier to investigate.",
     process: "We built LSG Track as a decision-support layer beside K-SMART: a React and TypeScript web app with Leaflet maps, Kerala LSG boundaries, ward views, registry workflows, CSV/Excel imports, field surveys, reports and renewals. The repository describes pilot feedback from the Panangad Panchayat Secretary; LSG Track does not replace the official ERP.",
@@ -135,6 +144,9 @@ export const PROJECTS: Project[] = [
     role: "Hardware and firmware prototyping",
     colours: { g: "#254A7C", k: "#122338", p: "#9CC4E4", s: "#E6EAF0" }, plates: [3, 4, 5],
     tagline: "A little touch, a way to ask for help.",
+    makerNote: "Hackathon build: ESP32, touch sensor and OLED firmware wired to queue caregiver email alerts.",
+    coverFit: "cover",
+    card: { lane: "Assistive tech · Embedded systems", context: "2026 · Hackathon prototype" },
     lede: "An ESP32-based wearable assistive technology prototype that translates simple touch patterns into requests for caregivers through an OLED display and email notifications.",
     problem: "We were given a challenge to identify a problem faced by people who are bedridden and explore an assistive technology solution.\n\nDuring our team discussions, we spoke about different forms of paralysis and how they can affect people differently. Some people may have difficulty speaking while still retaining some movement in their fingers.\n\nSome of our team members had seen these situations closely or had experiences with caregiving in their families.\n\nOne situation caught our attention.\n\nImagine being bedridden and needing something as basic as a glass of water or assistance with using the washroom. You depend on another person for these everyday needs. But what happens when your caregiver isn't beside you at that moment?\n\nYou may still be able to move a finger, but how do you communicate what you need?\n\nThat became the problem we wanted to explore.",
     process: "The touch input is read by an ESP32 and classified as a single, double or triple tap, a long press, or four-or-more taps. The selected request is shown on a SH1106 OLED and routine or emergency emails are queued for a separate FreeRTOS task. Caregiver message text can be changed on an ESP32-hosted settings page and saved in flash.",
@@ -196,6 +208,9 @@ export const PROJECTS: Project[] = [
     role: "Team mini project",
     colours: { g: "#1E1E1E", k: "#F6F5F4", p: "#F2C230", s: "A" }, plates: [6, 7, 8],
     tagline: "Making the wiper respond to the rain, instead of the other way around.",
+    makerNote: "ECE mini project: rain sensor → ESP32 → PWM motor driver, tested on an acrylic windshield rig.",
+    coverFit: "cover",
+    card: { lane: "Embedded systems · Hardware", context: "2026 · ECE mini project" },
     lede: "An ESP32-based adaptive windshield wiper prototype that detects rainfall intensity with a resistive rain sensor and adjusts wiping speed through PWM motor control.",
     problem: "Conventional windshield wipers generally require the driver to select or adjust the wiping speed according to rainfall conditions. When rainfall changes unexpectedly, the driver may need to interact with the controls while driving.\n\nThis project explores a simple embedded solution that responds to moisture detected on the windshield and automatically adjusts the wiper operation.",
     process: "An ESP32 reads the rain sensor’s analog output on GPIO 34, classifies the reading using fixed thresholds, then issues PWM commands on GPIO 18 to a BTS7960 motor driver. The project firmware uses an additional direction pin (GPIO 19) and a button on GPIO 13 to toggle automatic operation and motor-off mode.",
@@ -232,6 +247,9 @@ export const PROJECTS: Project[] = [
     client: "College major project · RoadLoop", scope: ["Mobile UI", "Sensors", "Citizen–authority loop"],
     role: "Product design and mobile development (in progress)",
     colours: { g: "#D9A21B", k: "#2A1B0A", p: "#F6F5F4", s: "#B5541D" }, plates: [9, 10, 1],
+    makerNote: "In progress: a Flutter app and sensor pipeline that turn ride data into verified road-hazard reports.",
+    coverFit: "contain",
+    card: { lane: "Product design · Mobile", context: "2026 · B.Tech major project" },
     lede: "Crowdsourced road hazard detection using ordinary smartphone sensors — detect, verify, alert, repair, confirm.",
     problem: "Potholes, speed breakers and broken surfaces are inspected manually, slowly and expensively, so hazards often go unreported or unconfirmed after repair.",
     process: "Designing a system that collects accelerometer, gyroscope and GPS readings while people travel, combines reports from multiple riders to improve reliability, and closes the loop between citizens and road authorities with repair confirmation.",
@@ -246,6 +264,9 @@ export const PROJECTS: Project[] = [
     role: "Product design and development",
     colours: { g: "#F6F5F4", k: "#1E1E1E", p: "A", s: "#1E4D3A" }, plates: [11, 5, 17],
     tagline: "Always by your side.",
+    makerNote: "Voice-first companion for older adults — React + FastAPI, Malayalam speech and open-weight AI.",
+    coverFit: "contain",
+    card: { lane: "AI & accessibility · Voice", context: "2026 · Open source" },
     lede: "A voice-first companion designed to help older adults manage everyday reminders, understand confusing messages and stay connected with family through accessible technology and open-weight AI.",
     problem: "Small text, layered navigation and unfamiliar interface patterns can make everyday phone tasks harder for some older adults. Koode AI explores whether familiar language, voice and clearer visual actions can make those tasks feel more approachable. This was a product exploration, not a clinical study or formal user-research programme.",
     process: "Built a React, TypeScript and Vite frontend with a FastAPI backend. Sarvam AI Saaras v4 transcribes recorded speech in the cloud; the configured Gemma 2 model runs through an Ollama host to interpret requests and explain text. Pydantic schemas structure backend responses, while reminders, contacts and preferences are stored in browser LocalStorage.",
@@ -447,6 +468,9 @@ export const PROJECTS: Project[] = [
     role: "Product engineering and inclusive-design exploration",
     colours: { g: "#f5f3ed", k: "#292b28", p: "#fbfaf7", s: "#42715b" }, plates: [12, 6, 10],
     tagline: "Words matter. Make every word count.",
+    makerNote: "Inclusive language checker — client-side rules plus debounced AI review, with context and alternatives kept visible.",
+    coverFit: "contain",
+    card: { lane: "Inclusive design · AI", context: "2026 · Independent" },
     lede: "An AI-assisted inclusive language checker that helps identify potentially biased wording, understand its context and explore more thoughtful alternatives.",
     problem: "Writing can carry assumptions about gender, age, disability, culture and identity. Spotting potentially exclusionary wording is not always straightforward, because the same phrase can mean different things in different contexts.",
     process: "FairSpell pairs immediate client-side rule matching with a debounced Gemini review. The editor highlights possible concerns; context and audience guide analysis; issue cards explain the rationale and offer alternatives for the writer to review, apply, dismiss or add to a personal allowlist.",
@@ -469,21 +493,39 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** The six builds that lead the home page and ride on the globe. */
+export const SELECTED_SLUGS = ["lsg-track", "care-ring", "adaptive-wiper", "roadsense", "koode-ai", "fairspell"] as const;
+export const SELECTED_PROJECTS: Project[] = SELECTED_SLUGS
+  .map((slug) => PROJECTS.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
+export const SELECTED_PLATE_COUNT = SELECTED_PROJECTS.length * 3;
+/** Everything else stays in the archive list. */
+export const ARCHIVE_PROJECTS: Project[] = PROJECTS.filter((p) => !SELECTED_SLUGS.some((slug) => slug === p.slug));
+
+/** The route I try to follow from a messy question to something that works. */
+export const PROCESS = [
+  { step: "01", name: "Listen", text: "Talk to the person who feels the friction; watch what they actually do." },
+  { step: "02", name: "Frame", text: "Turn the mess into one clear problem and the smallest useful flow." },
+  { step: "03", name: "Sketch", text: "Wireframe, prototype in Figma, test the wording before the code." },
+  { step: "04", name: "Build", text: "React and TypeScript frontend; ESP32 and sensors when it leaves the screen." },
+  { step: "05", name: "Test", text: "Put it on a real desk, bench or phone; fix what breaks." },
+] as const;
+
 export const PRACTICE = [
-  { count: "05", name: "Product design", text: "Talking to the people who will actually use the thing, framing the problem, then shaping flows and interfaces in Figma until the complicated part feels obvious.", services: ["Research", "User flows", "Interface design", "Prototyping", "Design systems"], project: 1 },
+  { count: "05", name: "UI/UX & product design", text: "Talking to the people who will actually use the thing, framing the problem, then shaping flows, usability and interfaces in Figma until the complicated part feels obvious.", services: ["Research", "User flows", "Interface design", "Usability", "Design systems"], project: 1 },
   { count: "05", name: "Frontend", text: "Building what I draw: responsive React and Next.js interfaces with careful motion, clean type and performance that holds up on an ordinary phone.", services: ["React", "Next.js", "TypeScript", "CSS", "Interaction"], project: 6 },
   { count: "03", name: "Embedded", text: "Prototypes that leave the screen: ESP32 boards, rain and touch sensors, PWM drivers and honest bench tests before anything claims to work.", services: ["ESP32", "Sensors", "PWM", "Touch input", "Bench testing"], project: 2 },
   { count: "03", name: "AI & systems", text: "Voice and language tools that fit real workflows — Malayalam speech, local models and small backends wired together without the hype.", services: ["FastAPI", "Ollama", "Sarvam AI", "Groq", "Geospatial"], project: 5 },
 ];
 
 /** Grounded "now & next" rows in place of invented awards. */
-export const NOW = [
-  { year: "2027", label: "B.Tech ECE", rank: "Final year · GEC Palakkad", project: 1 },
+export const NOW: { year: string; label: string; rank: string; project?: number }[] = [
+  { year: "2027", label: "B.Tech ECE", rank: "Final year · GEC Palakkad" },
   { year: "2026", label: "Panangad Panchayat", rank: "Field test · LSG Track", project: 1 },
-  { year: "2026", label: "Impact Lab Hackathon", rank: "Claude Community Calicut · Care-Ring", project: 2 },
+  { year: "2026", label: "Impact Lab Hackathon", rank: "Claude Community Calicut · CareRing", project: 2 },
   { year: "2025", label: "NASA Space Apps", rank: "ORBITUAL challenge submission", project: 11 },
-  { year: "2025", label: "µLearn", rank: "Community & learning", project: 16 },
-  { year: "Now", label: "Open to work", rank: "Product design & frontend", project: 12 },
+  { year: "2025", label: "µLearn", rank: "Community & learning" },
+  { year: "Now", label: "Open to work", rank: "Early-career & internships" },
 ];
 
 export const TOOLS = [
